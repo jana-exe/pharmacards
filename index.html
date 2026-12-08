@@ -1,5 +1,4 @@
-
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -11,11 +10,18 @@
 
   <div id="card-area">
     <p id="card-name"></p>
-    <p id="card-class"></p>
-    <p id="card-use"></p>
-    <p id="card-side-effects"></p>
+    <div id="card-back">
+      <p id="card-class"></p>
+      <p id="card-use"></p>
+      <p id="card-side-effects"></p>
+    </div>
     <p id="card-source"></p>
   </div>
+
+  <p id="counter"></p>
+  <button id="prev-btn">Previous</button>
+  <button id="flip-btn">Flip</button>
+  <button id="next-btn">Next</button>
 
   <script src="cards.js"></script>
   <script src="app.js"></script>

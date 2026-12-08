@@ -43,3 +43,71 @@ document.getElementById("prev-btn").addEventListener("click", function () {
 
 // Show the first card when the page loads.
 showCard();
+// ---- Quiz ----
+// Which card the quiz is asking about (0 means the first card).
+let quizIndex = 0;
+
+// Mix up the order of a list. Used so the correct answer isn't always first.
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+  return copy;
+}
+
+// Show the question: the card's use, plus 4 drug names to choose from.
+function showQuestion() {
+  const correct = cards[quizIndex];
+  const wrong1 = cards[(quizIndex + 1) % cards.length];
+  const wrong2 = cards[(quizIndex + 2) % cards.length];
+  const wrong3 = cards[(quizIndex + 3) % cards.length];
+
+  const names = shuffle([correct.name, wrong1.name, wrong2.name, wrong3.name]);
+
+  document.getElementById("quiz-question").textContent =
+    "Which drug is used for: " + correct.use + "?";
+
+  const optionsArea = document.getElementById("quiz-options");
+  optionsArea.innerHTML = "";
+    names.forEach(function (name) {
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.addEventListener("click", function () {
+      checkAnswer(name, correct.name);
+    });
+    optionsArea.appendChild(button);
+  });
+  // ---- Score ----
+let score = 0;
+let answered = 0;
+
+// Compare the chosen name with the correct name, then show feedback.
+function checkAnswer(chosen, correctName) {
+  answered = answered + 1;
+
+  if (chosen === correctName) {
+    score = score + 1;
+    document.getElementById("quiz-feedback").textContent = "Correct!";
+  } else {
+    document.getElementById("quiz-feedback").textContent = "Wrong. The answer is " + correctName + ".";
+  }
+
+  document.getElementById("quiz-score").textContent = "Score: " + score + " of " + answered;
+
+  // Wait 2 seconds, then show the next question.
+  setTimeout(nextQuestion, 2000);
+}
+
+// Move to the next card and clear the feedback.
+function nextQuestion() {
+  document.getElementById("quiz-feedback").textContent = "";
+  quizIndex = (quizIndex + 1) % cards.length;
+  showQuestion();
+}
+}
+
+showQuestion();

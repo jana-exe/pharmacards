@@ -8,27 +8,37 @@
 <body>
   <h1>PharmaCards</h1>
 
-  <div id="card-area">
-    <p id="card-name"></p>
-        <p><strong>Study aid only. Ask a professional.</strong></p>
-    <div id="card-back">
-      <p id="card-class"></p>
-      <p id="card-use"></p>
-      <p id="card-side-effects"></p>
-    </div>
-    <p id="card-source"></p>
+  <div>
+    <button id="show-flash-btn">Flashcards</button>
+    <button id="show-quiz-btn">Quiz</button>
   </div>
 
-  <p id="counter"></p>
-  <button id="prev-btn">Previous</button>
-  <button id="flip-btn">Flip</button>
-  <button id="next-btn">Next</button>
+  <div id="flashcard-section">
+    <div id="card-area">
+      <p id="card-name"></p>
+      <p><strong>Study aid only. Ask a professional.</strong></p>
+      <div id="card-back">
+        <p id="card-class"></p>
+        <p id="card-use"></p>
+        <p id="card-side-effects"></p>
+      </div>
+      <p id="card-source"></p>
+    </div>
+
+    <p id="counter"></p>
+    <button id="prev-btn">Previous</button>
+    <button id="flip-btn">Flip</button>
+    <button id="next-btn">Next</button>
+  </div>
+
+  <div id="quiz-section">
     <hr>
-  <h2>Quiz</h2>
-  <p id="quiz-question"></p>
-  <div id="quiz-options"></div>
-  <p id="quiz-feedback"></p>
-  <p id="quiz-score"></p>
+    <h2>Quiz</h2>
+    <p id="quiz-question"></p>
+    <div id="quiz-options"></div>
+    <p id="quiz-feedback"></p>
+    <p id="quiz-score"></p>
+  </div>
 
   <script src="cards.js"></script>
   <script src="app.js"></script>

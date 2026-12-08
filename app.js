@@ -151,3 +151,28 @@ function restartQuiz() {
   document.getElementById("quiz-score").textContent = "";
   showQuestion();
 }
+// ---- Mode switching ----
+// Show one section and hide the other.
+function showMode(mode) {
+  const flashSection = document.getElementById("flashcard-section");
+  const quizSection = document.getElementById("quiz-section");
+
+  if (mode === "flash") {
+    flashSection.style.display = "block";
+    quizSection.style.display = "none";
+  } else {
+    flashSection.style.display = "none";
+    quizSection.style.display = "block";
+  }
+}
+
+document.getElementById("show-flash-btn").addEventListener("click", function () {
+  showMode("flash");
+});
+
+document.getElementById("show-quiz-btn").addEventListener("click", function () {
+  showMode("quiz");
+});
+
+// Start on the flashcards.
+showMode("flash");

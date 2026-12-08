@@ -81,12 +81,22 @@ function showQuestion() {
     });
     optionsArea.appendChild(button);
   });
-  // ---- Score ----
+ }
+
+showQuestion();
+
+// ---- Score ----
 let score = 0;
 let answered = 0;
+let locked = false;
+const QUIZ_LENGTH = 10;
 
 // Compare the chosen name with the correct name, then show feedback.
 function checkAnswer(chosen, correctName) {
+  if (locked) {
+    return;
+  }
+  locked = true;
   answered = answered + 1;
 
   if (chosen === correctName) {
@@ -98,16 +108,46 @@ function checkAnswer(chosen, correctName) {
 
   document.getElementById("quiz-score").textContent = "Score: " + score + " of " + answered;
 
-  // Wait 2 seconds, then show the next question.
+  // Wait 2 seconds, then show the next question or the end screen.
   setTimeout(nextQuestion, 2000);
 }
 
-// Move to the next card and clear the feedback.
+// Move on: either the next question or the end screen.
 function nextQuestion() {
   document.getElementById("quiz-feedback").textContent = "";
+  locked = false;
+
+  if (answered >= QUIZ_LENGTH) {
+    showEndScreen();
+    return;
+  }
+
   quizIndex = (quizIndex + 1) % cards.length;
   showQuestion();
 }
+
+// Show the final score and a "Try again" button.
+function showEndScreen() {
+  document.getElementById("quiz-question").textContent = "Quiz finished!";
+
+  const optionsArea = document.getElementById("quiz-options");
+  optionsArea.innerHTML = "";
+
+  const again = document.createElement("button");
+  again.textContent = "Try again";
+  again.addEventListener("click", restartQuiz);
+  optionsArea.appendChild(again);
+
+  document.getElementById("quiz-score").textContent = "Final score: " + score + " of " + QUIZ_LENGTH;
 }
 
-showQuestion();
+// Reset everything and start from the first card.
+function restartQuiz() {
+  score = 0;
+  answered = 0;
+  quizIndex = 0;
+  locked = false;
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("quiz-score").textContent = "";
+  showQuestion();
+}
